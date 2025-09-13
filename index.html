@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pushpam Kamwali - Professional House Help</title>
+    <style>
+        :root {
+            --primary-pink: #f8d7da;
+            --accent-red: #dc3545;
+            --light-pink: #fff0f3;
+            --dark-pink: #e9bcc2;
+            --text-dark: #333;
+            --text-light: #fff;
+            --shadow: 0 4px 8px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #f9f9f9;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .container {
+            width: 100%;
+            padding: 0 1rem;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            background-color: var(--light-pink);
+            box-shadow: var(--shadow);
+        }
+
+        .brand-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 1rem;
+        }
+
+        .brand-name {
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            color: var(--accent-red);
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://i.postimg.cc/ZKt0J8TP/IMG-20250913-132333.jpg') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--text-light);
+            padding: 1rem;
+        }
+
+        .hero-content {
+            z-index: 1;
+        }
+
+        .hero-name {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-nickname {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .hero-qualification {
+            font-size: 1.1rem;
+            max-width: 600px;
+        }
+
+        /* Content Sections */
+        section {
+            padding: 2rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--accent-red);
+            font-size: 1.8rem;
+        }
+
+        .info-box {
+            background: var(--light-pink);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .info-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .info-box h3 {
+            color: var(--accent-red);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        /* Services */
+        .services-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .service-tag {
+            background: var(--primary-pink);
+            color: var(--text-dark);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .service-tag:hover {
+            background: var(--dark-pink);
+            transform: scale(1.05);
+        }
+
+        /* Qualifications */
+        .skills-list {
+            list-style-type: none;
+        }
+
+        .skills-list li {
+            padding: 0.3rem 0;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .skills-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent-red);
+        }
+
+        /* Buttons */
+        .hire-btn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary-pink), var(--accent-red));
+            color: var(--text-light);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            margin: 1.5rem 0;
+            min-height: 44px;
+            text-align: center;
+        }
+
+        .hire-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary-pink), var(--accent-red));
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #333;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            background-color: var(--light-pink);
+            margin-top: 2rem;
+        }
+
+        .telegram-contact {
+            display: inline-flex;
+            align-items: center;
+            margin-top: 1rem;
+            color: var(--accent-red);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .telegram-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            .container {
+                max-width: 720px;
+            }
+            
+            .hero-name {
+                font-size: 3.5rem;
+            }
+            
+            .info-boxes {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .container {
+                max-width: 960px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <img src="https://i.postimg.cc/ZKt0J8TP/IMG-20250913-132333.jpg" alt="Pushpam Kamwali" class="brand-img">
+        <div class="brand-name">PUSHPAM KAMWALI</div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-name">PUSHPAM PRIYA</h1>
+            <div class="hero-nickname">Mini</div>
+            <p class="hero-qualification">Masters in Jhaadu-Pocha & Specialist in Making Food</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Hire Button -->
+        <button class="hire-btn" id="hireBtn">HIRE ME</button>
+
+        <!-- Content Sections -->
+        <section>
+            <h2 class="section-title">About Me</h2>
+            
+            <div class="info-boxes">
+                <!-- Short Description -->
+                <div class="info-box">
+                    <h3>Introduction</h3>
+                    <p>I am a reliable, hard-working, and detail-oriented professional house help with a caring nature and punctual approach. My services are trustworthy, and references are available upon request.</p>
+                </div>
+
+                <!-- Experience -->
+                <div class="info-box">
+                    <h3>Experience</h3>
+                    <p style="font-size: 1.8rem; font-weight: bold; color: var(--accent-red);">5+ Years Experience</p>
+                </div>
+
+                <!-- Services -->
+                <div class="info-box">
+                    <h3>Services Offered</h3>
+                    <div class="services-container">
+                        <span class="service-tag">Cooking</span>
+                        <span class="service-tag">Cleaning</span>
+                        <span class="service-tag">Washing</span>
+                        <span class="service-tag">Ironing</span>
+                        <span class="service-tag">Babysitting</span>
+                        <span class="service-tag">Grocery Shopping</span>
+                    </div>
+                </div>
+
+                <!-- Qualifications -->
+                <div class="info-box">
+                    <h3>Qualifications & Skills</h3>
+                    <p>Masters in Jhaadu-Pocha & Specialist in Making Food</p>
+                    <ul class="skills-list">
+                        <li>Food specialization</li>
+                        <li>Hygiene maintenance</li>
+                        <li>Time management</li>
+                        <li>Organization skills</li>
+                    </ul>
+                </div>
+
+                <!-- Availability -->
+                <div class="info-box">
+                    <h3>Availability & Location</h3>
+                    <p>Available: Monday to Saturday</p>
+                    <p>Location: [City - placeholder]</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Hire Modal -->
+    <div class="modal" id="hireModal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeModal">&times;</button>
+            <h2>Hire Request Form</h2>
+            <form id="hireForm">
+                <div class="form-group">
+                    <label for="fullname">Full Name *</label>
+                    <input type="text" id="fullname" name="fullname" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="address">Address *</label>
+                    <textarea id="address" name="address" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="service">Required Service *</label>
+                    <select id="service" name="service" required>
+                        <option value="">Select a service</option>
+                        <option value="Cooking">Cooking</option>
+                        <option value="Cleaning">Cleaning</option>
+                        <option value="Washing">Washing</option>
+                        <option value="Ironing">Ironing</option>
+                        <option value="Babysitting">Babysitting</option>
+                        <option value="Grocery Shopping">Grocery Shopping</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="date">Preferred Start Date (Optional)</label>
+                    <input type="date" id="date" name="date">
+                </div>
+                
+                <div class="form-group">
+                    <label for="comments">Comments (Optional)</label>
+                    <textarea id="comments" name="comments"></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">Submit Request</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Pushpam Kamwali | All Rights Reserved</p>
+        <a href="#" class="telegram-contact">
+            <svg class="telegram-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.14.141-.259.259-.374.261l.213-3.053 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.136-.954l11.566-4.458c.538-.196 1.006.128.832.941z"/>
+            </svg>
+            Contact via Telegram
+        </a>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const hireBtn = document.getElementById('hireBtn');
+        const hireModal = document.getElementById('hireModal');
+        const closeModal = document.getElementById('closeModal');
+        const hireForm = document.getElementById('hireForm');
+        const toast = document.getElementById('toast');
+
+        // Show modal
+        hireBtn.addEventListener('click', () => {
+            hireModal.style.display = 'flex';
+        });
+
+        // Close modal
+        closeModal.addEventListener('click', () => {
+            hireModal.style.display = 'none';
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === hireModal) {
+                hireModal.style.display = 'none';
+            }
+        });
+
+        // Form submission
+        hireForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Validate required fields
+            const fullname = document.getElementById('fullname').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const address = document.getElementById('address').value.trim();
+            const service = document.getElementById('service').value;
+            
+            if (!fullname || !phone || !address || !service) {
+                showToast('Please fill all required fields', 'error');
+                return;
+            }
+            
+            // Validate phone number (digits only)
+            if (!/^\d+$/.test(phone)) {
+                showToast('Phone number should contain digits only', 'error');
+                return;
+            }
+            
+            // Prepare message for Telegram
+            const date = document.getElementById('date').value;
+            const comments = document.getElementById('comments').value;
+            
+            const message = `
+                <b>New Hire Request</b>
+                <b>Name:</b> ${fullname.replace(/</g, '&lt;').replace(/>/g, '&gt;')}
+                <b>Phone:</b> ${phone}
+                <b>Address:</b> ${address.replace(/</g, '&lt;').replace(/>/g, '&gt;')}
+                <b>Service:</b> ${service}
+                ${date ? `<b>Preferred Date:</b> ${date}` : ''}
+                ${comments ? `<b>Comments:</b> ${comments.replace(/</g, '&lt;').replace(/>/g, '&gt;')}` : ''}
+            `.replace(/\n\s+/g, '\n').trim();
+            
+            try {
+                // Telegram API configuration - replace token and chat_id here if needed
+                const botToken = '7343365916:AAEJ3VWz5RhSWHCAzK7F3PYIjROmKIVpgrQ';
+                const chatId = '7011890935';
+                const apiUrl = `https://api.telegram.org/bot${botToken}/sendMessage`;
+                
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        chat_id: chatId,
+                        text: message,
+                        parse_mode: 'HTML'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.ok) {
+                    showToast('Request sent — we will contact you soon', 'success');
+                    hireForm.reset();
+                    setTimeout(() => {
+                        hireModal.style.display = 'none';
+                    }, 2000);
+                } else {
+                    console.error('Telegram API error:', data);
+                    showToast('Failed to send — please try again', 'error');
+                }
+            } catch (error) {
+                console.error('Request failed:', error);
+                showToast('Failed to send — please try again', 'error');
+            }
+        });
+
+        // Show toast notification
+        function showToast(message, type) {
+            toast.textContent = message;
+            toast.className = 'toast show';
+            
+            if (type === 'success') {
+                toast.style.backgroundColor = '#28a745';
+            } else if (type === 'error') {
+                toast.style.backgroundColor = '#dc3545';
+            }
+            
+            setTimeout(() => {
+                toast.className = 'toast';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
